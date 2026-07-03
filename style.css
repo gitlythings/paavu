@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= STAR BACKGROUND ================= */
+#stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: twinkle 2.5s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.8); }
+}
+
+/* colorful stars */
+.star:nth-child(3n) { background: #ff4d4d; }
+.star:nth-child(3n+1) { background: #4dd2ff; }
+.star:nth-child(3n+2) { background: #ffd24d; }
+
+/* ================= CONTAINER ================= */
+.container {
+  text-align: center;
+  z-index: 5;
+  position: relative;
+}
+
+/* ================= COUNTDOWN ================= */
+#countdown {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.box {
+  background: rgba(255,255,255,0.12);
+  padding: 18px;
+  border-radius: 14px;
+  min-width: 80px;
+  backdrop-filter: blur(5px);
+}
+
+.box span {
+  font-size: 2rem;
+  display: block;
+}
+
+/* ================= MESSAGE ================= */
+.hidden {
+  display: none;
+}
+
+#message {
+  font-size: 2rem;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+/* ================= BALLOONS ================= */
+.balloons {
+  position: fixed;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.balloons.left { left: 0; }
+.balloons.right { right: 0; }
+
+.balloon {
+  position: absolute;
+  font-size: 30px;
+  animation: floatBalloon 8s linear infinite;
+}
+
+/* balloon string effect */
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 40px;
+  background: rgba(255,255,255,0.4);
+}
+
+@keyframes floatBalloon {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-20vh); opacity: 0; }
+}
+
+/* ================= FIREWORKS CANVAS ================= */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* ================= TITLE ANIMATION ================= */
+#title {
+  font-size: 3rem;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; transform: scale(1); }
+  to { text-shadow: 0 0 25px #ffd700; transform: scale(1.05); }
+}
